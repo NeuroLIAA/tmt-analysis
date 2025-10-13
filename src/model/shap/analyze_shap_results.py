@@ -110,12 +110,6 @@ import matplotlib.pyplot as plt
 from src.config import FIGURES_DIR
 
 
-def clean_target_col(target_col):
-    if target_col.lower() == "mmse":
-        return "MMSE"
-
-    return target_col.upper()
-
 
 def plot_shap_summary(df, is_classification, target_col, top_n=20, plot_freq=False, annotate_values=True,
                       save_filename=None):
@@ -286,7 +280,12 @@ def plot_shap_summary(df, is_classification, target_col, top_n=20, plot_freq=Fal
         "age": "Age",
         "years_of_education": "Years of Education",
         "sex": "Sex",
-
+        
+        'mmse': 'MMSE',
+        'digit_symbol_raw': 'Digit Symbol',
+        'tmt_a_raw': 'TMT-A',
+        'tmt_b_raw': 'TMT-B',
+        'forward_digit_span_raw': 'Forward Digit Span',
     }
 
     df_plot.index = df_plot.index.map(feature_labels)
@@ -317,9 +316,9 @@ def plot_shap_summary(df, is_classification, target_col, top_n=20, plot_freq=Fal
 
     # Titles and layout
     if is_classification:
-        title = "Mean SHAP importance"
+        title = "Mean |SHAP| importance"
     else:
-        title = f"Mean SHAP importance for {clean_target_col(target_col)}"
+        title = f"Mean |SHAP| importance for {feature_labels[target_col]}"
 
     plt.title(title +
               (" and selection frequency" if plot_freq else ""))
@@ -366,16 +365,19 @@ def main(is_classification, timestamp):
         timestamp = timestamp
         save_filename = "shap_summary_classification.png"
         dataset_name = "demographic+digital"
+        run_analysis(dataset_name, is_classification, model, timestamp, save_filename, target_col)
+
     else:
-        target_col = "forward_digit_span_raw"
-        model = best_algo_reg_dig_plus_demo[target_col]
-        timestamp = timestamp
-        save_filename = f"shap_regression_{target_col}_{model}.png"
-        dataset_name = "demographic+digital"
-    run_analysis(dataset_name, is_classification, model, timestamp, save_filename, target_col)
+        for target_col in ['mmse', 'digit_symbol_raw', 'tmt_a_raw', 'tmt_b_raw', 'forward_digit_span_raw']:
+            print(f"Starting with {target_col} ...", end='\n')
+            model = best_algo_reg_dig_plus_demo[target_col]
+            timestamp = timestamp
+            save_filename = f"shap_regression_{target_col}_{model}.png"
+            dataset_name = "demographic+digital"
+            run_analysis(dataset_name, is_classification, model, timestamp, save_filename, target_col)
 
 
 if __name__ == "__main__":
-    is_classification = False
-    timestamp = "2025-09-14_0038 (clasificacion completo)" if is_classification else "2025-09-13_1725"
+    is_classification = True
+    timestamp = "2025-09-14_0038" if is_classification else "2025-09-13_1725"
     main(is_classification, timestamp)
