@@ -135,7 +135,7 @@ def plot_top_n_datasets_roc(date_folder: str, top_n: int = 5, save_path: str = N
     plt.plot([0, 1], [0, 1], color='grey', lw=1.5, linestyle='--')
 
     # Formatting for paper
-    plt.title("Best ROC per Dataset", fontsize=16, weight='bold')
+    plt.title("Best AUC-ROC curve for each feature set", fontsize=16)
     plt.xlabel("False Positive Rate", fontsize=14)
     plt.ylabel("True Positive Rate", fontsize=14)
     plt.xticks(fontsize=12)
@@ -143,7 +143,7 @@ def plot_top_n_datasets_roc(date_folder: str, top_n: int = 5, save_path: str = N
     plt.legend(loc='lower right', fontsize=15, frameon=False)
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    plt.savefig(save_path)
+    plt.savefig(save_path, dpi=600)
     plt.show()
 
 
