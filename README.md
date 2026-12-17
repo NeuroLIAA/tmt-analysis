@@ -3,6 +3,8 @@
 **TMT Analysis** is a complete pipeline for analyzing digital versions of the **Trail Making Test (TMT)** to identify fine-grained motor and cognitive markers of impairment.  
 It integrates data preprocessing, feature extraction, and machine learning analysis using the **NeuroTask** and **Pyxations** libraries.
 
+📄 Code for [Juantorena et al. (2026), *Machine learning based digital assessment of mild cognitive impairment using mouse trajectories during the trail making test*, Scientific Reports](https://doi.org/10.1038/s41598-026-62955-9).
+
 ---
 
 ## 🚀 Overview
@@ -150,7 +152,21 @@ After a full run, you’ll obtain:
 
 ## 🧠 Citation
 
-Submitted ...
+If you use this code, please cite:
+
+> Juantorena, G. E., Capelo, G., Leon Vallejos, B. D., Ibáñez, A., Petroni, A., Berrios, W., Fernández, M. C., & Kamienkowski, J. E. (2026). Machine learning based digital assessment of mild cognitive impairment using mouse trajectories during the trail making test. *Scientific Reports*, 16, 33163. https://doi.org/10.1038/s41598-026-62955-9
+
+```bibtex
+@article{juantorena2026tmt,
+  title   = {Machine learning based digital assessment of mild cognitive impairment using mouse trajectories during the trail making test},
+  author  = {Juantorena, Gustavo E. and Capelo, Gianluca and Leon Vallejos, Betsabe D. and Ib{\'a}{\~n}ez, Agustin and Petroni, Agustin and Berrios, Waleska and Fern{\'a}ndez, Mar{\'\i}a Cecilia and Kamienkowski, Juan E.},
+  journal = {Scientific Reports},
+  volume  = {16},
+  pages   = {33163},
+  year    = {2026},
+  doi     = {10.1038/s41598-026-62955-9}
+}
+```
 ---
 
 ## 📚 Related Repositories
